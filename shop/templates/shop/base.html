@@ -28,7 +28,7 @@
     {% endif %}
     <a href="/cart/" class="header-cart">
         <span class="cart-text">Корзина</span>
-        <span class="cart-count">(0)</span>
+        <span class="cart-count">({{ cart_total_items|default:0 }})</span>
     </a>
 </header>
 

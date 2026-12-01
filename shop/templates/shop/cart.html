@@ -19,11 +19,14 @@
                     <p class="cart-item-price">{{ item.product.price }} ₽</p>
                 </div>
                 <div class="cart-item-quantity">
-                    <button class="qty-btn">-</button>
+                    <a href="{% url 'update_cart' item.product.id 'minus' %}" class="qty-btn"
+                       style="text-decoration: none;">-</a>
                     <span class="qty-number">{{ item.quantity }}</span>
-                    <button class="qty-btn">+</button>
+                    <a href="{% url 'update_cart' item.product.id 'plus' %}" class="qty-btn"
+                       style="text-decoration: none;">+</a>
                 </div>
-                <button class="cart-item-remove">✕</button>
+                <a href="{% url 'remove_from_cart' item.product.id %}" class="cart-item-remove"
+                   style="text-decoration: none;">✕</a>
             </div>
             {% endfor %}
             {% else %}
@@ -44,7 +47,7 @@
                 <span>К оплате:</span>
                 <span>{{ cart_total_price }} ₽</span>
             </div>
-            <a href="/checkout/" class="btn checkout-btn">Оформить заказ</a>
+            <a href="{% url 'checkout' %}" class="btn checkout-btn">Оформить заказ</a>
         </div>
     </div>
 </section>

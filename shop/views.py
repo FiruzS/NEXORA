@@ -47,6 +47,8 @@ def home_view(request):
 
 
 def checkout_view(request):
+    if not request.user.is_authenticated:
+        return redirect('/login/?next=/checkout/')
     if request.method == 'POST':
         form = CheckoutForm(request.POST)
         if form.is_valid():
@@ -156,9 +158,6 @@ def contacts_view(request):
 def news_view(request):
     return render(request, 'shop/news.html')
 
-def account_view(request):
-    return render(request, 'shop/account.html')
-
 
 def account_view(request):
     if request.method == 'POST':
@@ -172,3 +171,28 @@ def account_view(request):
     return render(request, 'shop/account.html', {'form': form})
 
 
+def update_cart(request, product_id, action):
+    cart = request.session.get('cart', {})
+    product_id_str = str(product_id)
+
+    if product_id_str in cart:
+        if action == 'plus':
+            cart[product_id_str] += 1
+        elif action == 'minus':
+            cart[product_id_str] -= 1
+            if cart[product_id_str] <= 0:
+                del cart[product_id_str]
+
+    request.session['cart'] = cart
+    return redirect('cart')
+
+
+def remove_from_cart(request, product_id):
+    cart = request.session.get('cart', {})
+    product_id_str = str(product_id)
+
+    if product_id_str in cart:
+        del cart[product_id_str]
+
+    request.session['cart'] = cart
+    return redirect('cart')

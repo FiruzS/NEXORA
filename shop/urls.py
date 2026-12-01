@@ -20,4 +20,6 @@ urlpatterns = [
     path('contacts/', views.contacts_view, name='contacts'),
     path('news/', views.news_view, name='news'),
     path('account/', views.account_view, name='account'),
+    path('cart/update/<int:product_id>/<str:action>/', views.update_cart, name='update_cart'),
+    path('cart/remove/<int:product_id>/', views.remove_from_cart, name='remove_from_cart'),
 ]
