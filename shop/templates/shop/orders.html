@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="account-section">
+    <h1 class="page-title">Мои заказы</h1>
+    <div class="account-layout">
+        <aside class="account-sidebar">
+            <a href="{% url 'home' %}" class="account-menu-link">На главную</a>
+            <a href="{% url 'orders' %}" class="account-menu-link active">Мои заказы</a>
+            <a href="{% url 'wishlist' %}" class="account-menu-link">Избранное</a>
+            <a href="{% url 'logout' %}" class="account-menu-link logout">Выйти</a>
+        </aside>
+        <div class="account-content">
+            {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">Заказ №{{ order.id }}</span>
+                    <span class="order-date">{{ order.created_at|date:"d.m.Y" }}</span>
+                    <span class="order-status status-processing">В обработке</span>
+                </div>
+                <div class="order-body">
+                    {% for item in order.items.all %}
+                    <p>{{ item.product.name }} ({{ item.quantity }} шт.)</p>
+                    {% endfor %}
+                    <p class="order-total">Товаров в заказе: {{ order.items.all|length }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p style="color: #a0a0a0; padding: 20px;">У вас пока нет заказов.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

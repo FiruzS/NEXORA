@@ -1,0 +1,25 @@
+# Виртуальное окружение
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Django
+db.sqlite3
+*.log
+
+# Статические файлы
+/staticfiles/
+/media/
+
+# PyCharm
+.idea/
+.vscode/
+
+# ОС
+.DS_Store
+Thumbs.db

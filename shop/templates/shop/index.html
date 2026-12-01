@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="hero">
+    <h1 class="hero-title">НАЙДИ СВОЙ СТИЛЬ С <span class="accent">NEXORA</span></h1>
+    <p class="hero-subtitle">Современная одежда и аксессуары для тех, кто не боится выделяться.</p>
+    <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+</section>
+<div class="marquee">
+    <div class="marquee-content">
+        <span>НОВАЯ КОЛЛЕКЦИЯ</span> • <span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 5000₽</span> • <span>СКИДКИ ДО 50%</span> •
+    </div>
+</div>
+<section class="products">
+    <h2 class="section-title">Популярные товары</h2>
+    <div class="products-grid">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-link">
+            <article class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://placehold.co/600x600/1a1a1a/ccff00?text=No+Image" alt="Нет фото">
+                    {% endif %}
+                </div>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price">{{ product.price }} ₽</p>
+            </article>
+        </a>
+        {% endfor %}
+        </div>
+    </section>
+{% endblock %}

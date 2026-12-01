@@ -1,0 +1,51 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<section class="cart-section">
+    <h1 class="page-title">Корзина</h1>
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% if cart_items %}
+            {% for item in cart_items %}
+            <div class="cart-item">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-item-img">
+                {% else %}
+                <img src="https://placehold.co/150x150/1a1a1a/ccff00?text=No+Image" alt="Нет фото"
+                     class="cart-item-img">
+                {% endif %}
+                <div class="cart-item-info">
+                    <h3 class="cart-item-title">{{ item.product.name }}</h3>
+                    <p class="cart-item-price">{{ item.product.price }} ₽</p>
+                </div>
+                <div class="cart-item-quantity">
+                    <button class="qty-btn">-</button>
+                    <span class="qty-number">{{ item.quantity }}</span>
+                    <button class="qty-btn">+</button>
+                </div>
+                <button class="cart-item-remove">✕</button>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p style="color: #a0a0a0; padding: 40px; text-align: center; font-size: 18px;">Ваша корзина пока пуста.</p>
+            {% endif %}
+        </div>
+        <div class="cart-summary">
+            <h2 class="summary-title">Итого</h2>
+            <div class="summary-row">
+                <span>Товары ({{ cart_total_items }})</span>
+                <span>{{ cart_total_price }} ₽</span>
+            </div>
+            <div class="summary-row">
+                <span>Доставка</span>
+                <span>Бесплатно</span>
+            </div>
+            <div class="summary-total">
+                <span>К оплате:</span>
+                <span>{{ cart_total_price }} ₽</span>
+            </div>
+            <a href="/checkout/" class="btn checkout-btn">Оформить заказ</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

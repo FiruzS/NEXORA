@@ -1,0 +1,41 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<section class="account-section">
+    <h1 class="page-title">Мой профиль</h1>
+
+    <div class="account-layout">
+        <aside class="account-sidebar">
+            <a href="{% url 'account' %}" class="account-menu-link active">Мой профиль</a>
+            <a href="{% url 'orders' %}" class="account-menu-link">Мои заказы</a>
+            <a href="{% url 'wishlist' %}" class="account-menu-link">Избранное</a>
+            <a href="{% url 'logout' %}" class="account-menu-link logout">Выйти</a>
+        </aside>
+
+        <div class="account-content">
+            <h2 class="checkout-subtitle">Личные данные</h2>
+
+            <div class="form-group">
+                <label class="form-label">Имя пользователя (Логин)</label>
+                <input type="text" class="form-input" value="{{ user.username }}" readonly>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                </div>
+                <button type="submit" class="btn" style="margin-top: 20px;">Сохранить изменения</button>
+            </form>
+
+            <div class="form-group">
+                <label class="form-label">Дата регистрации</label>
+                <input type="text" class="form-input" value="{{ user.date_joined|date:'d.m.Y' }}" readonly>
+            </div>
+
+            <p style="color: #a0a0a0; margin-top: 20px;">Чтобы изменить данные, обратитесь в поддержку.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

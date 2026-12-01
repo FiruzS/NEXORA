@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="catalog-section">
+    <h1 class="page-title">Каталог товаров</h1>
+    <div class="products-grid">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-link">
+            <article class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://placehold.co/600x600/1a1a1a/ccff00?text=No+Image" alt="Нет фото">
+                    {% endif %}
+                </div>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price">{{ product.price }} ₽</p>
+            </article>
+        </a>
+        {% empty %}
+        <p style="color: #a0a0a0; padding: 20px;">Товаров пока нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

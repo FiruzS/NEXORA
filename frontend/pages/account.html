@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Личный кабинет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">NEXORA</a>
+        <nav class="nav">
+            <a href="catalog.html" class="nav-link">Каталог</a>
+            <a href="about.html" class="nav-link">О нас</a>
+            <a href="news.html" class="nav-link">Новости</a>
+        </nav>
+        <a href="cart.html" class="header-cart">
+            <span class="cart-text">Корзина</span>
+            <span class="cart-count">(0)</span>
+        </a>
+    </header>
+
+    <main class="main">
+        <section class="account-section">
+            <h1 class="page-title">Личный кабинет</h1>
+
+            <div class="account-layout">
+                <!-- Левое меню -->
+                <aside class="account-sidebar">
+                    <a href="account.html" class="account-menu-link active">Мой профиль</a>
+                    <a href="orders.html" class="account-menu-link">Мои заказы</a>
+                    <a href="#" class="account-menu-link">Мои адреса</a>
+                    <a href="wishlist.html" class="account-menu-link">Избранное</a>
+                    <a href="#" class="account-menu-link">Изменить пароль</a>
+                    <a href="auth.html" class="account-menu-link logout">Выйти</a>
+                </aside>
+
+                <!-- Правая часть (контент) -->
+                <div class="account-content">
+                    <h2 class="checkout-subtitle">Личные данные</h2>
+                    <div class="form-group">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-input" value="Иван" placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Фамилия</label>
+                        <input type="text" class="form-input" value="Иванов" placeholder="Ваша фамилия">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="ivan@example.com" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-input" value="+7 (999) 999-99-99" placeholder="Телефон">
+                    </div>
+                    <button class="btn account-save-btn">Сохранить изменения</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="copyright">© 2026 NEXORA. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="delivery.html" class="footer-link">Доставка и оплата</a>
+                <a href="contacts.html" class="footer-link">Контакты</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

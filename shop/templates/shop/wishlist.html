@@ -1,0 +1,23 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="catalog-section">
+    <h1 class="page-title">Избранное</h1>
+    <div class="products-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <div class="product-image">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <img src="https://placehold.co/600x600/1a1a1a/ccff00?text=No+Image" alt="Нет фото">
+                {% endif %}
+            </div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-price">{{ product.price }} ₽</p>
+            <a href="{% url 'remove_from_wishlist' product.id %}" class="remove-wishlist-btn"
+               style="text-align: center; display: block;">Удалить</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

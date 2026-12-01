@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — {% block title %}Магазин{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header class="header">
+    <a href="/" class="logo">NEXORA</a>
+    <nav class="nav">
+        <a href="/catalog/" class="nav-link">Каталог</a>
+        <a href="/about/" class="nav-link">О нас</a>
+        <a href="/news/" class="nav-link">Новости</a>
+    </nav>
+    {% if user.is_authenticated %}
+    <div class="header-user">
+        <a href="{% url 'account' %}" class="user-name" style="text-decoration: none;">{{ user.username }}</a>
+        <a href="{% url 'logout' %}" class="nav-link">Выйти</a>
+    </div>
+    {% else %}
+    <a href="{% url 'login' %}" class="nav-link">Войти</a>
+    {% endif %}
+    <a href="/cart/" class="header-cart">
+        <span class="cart-text">Корзина</span>
+        <span class="cart-count">(0)</span>
+    </a>
+</header>
+
+<main class="main">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p class="copyright">© 2026 NEXORA. Все права защищены.</p>
+        <div class="footer-links">
+            <a href="/delivery/" class="footer-link">Доставка и оплата</a>
+            <a href="/contacts/" class="footer-link">Контакты</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Мои заказы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">NEXORA</a>
+        <nav class="nav">
+            <a href="catalog.html" class="nav-link">Каталог</a>
+            <a href="about.html" class="nav-link">О нас</a>
+            <a href="news.html" class="nav-link">Новости</a>
+        </nav>
+        <a href="cart.html" class="header-cart">
+            <span class="cart-text">Корзина</span>
+            <span class="cart-count">(0)</span>
+        </a>
+    </header>
+
+    <main class="main">
+        <section class="account-section">
+            <h1 class="page-title">Мои заказы</h1>
+
+            <div class="account-layout">
+                <!-- Левое меню -->
+                <aside class="account-sidebar">
+                    <a href="account.html" class="account-menu-link">Мой профиль</a>
+                    <a href="orders.html" class="account-menu-link active">Мои заказы</a>
+                    <a href="#" class="account-menu-link">Мои адреса</a>
+                    <a href="wishlist.html" class="account-menu-link">Избранное</a>
+                    <a href="#" class="account-menu-link">Изменить пароль</a>
+                    <a href="auth.html" class="account-menu-link logout">Выйти</a>
+                </aside>
+
+                <!-- Правая часть (контент) -->
+                <div class="account-content">
+                    <!-- Заказ 1 -->
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-number">Заказ №1001</span>
+                            <span class="order-date">15 мая 2026</span>
+                            <span class="order-status status-completed">Доставлен</span>
+                        </div>
+                        <div class="order-body">
+                            <p>Кроссовки Urban Runner (1 шт.)</p>
+                            <p class="order-total">Сумма: 7 990 ₽</p>
+                        </div>
+                    </div>
+
+                    <!-- Заказ 2 -->
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-number">Заказ №1002</span>
+                            <span class="order-date">10 мая 2026</span>
+                            <span class="order-status status-processing">В обработке</span>
+                        </div>
+                        <div class="order-body">
+                            <p>Худи Tech Oversize (1 шт.), Кепка Sport Logo (1 шт.)</p>
+                            <p class="order-total">Сумма: 6 980 ₽</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="copyright">© 2026 NEXORA. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="delivery.html" class="footer-link">Доставка и оплата</a>
+                <a href="contacts.html" class="footer-link">Контакты</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

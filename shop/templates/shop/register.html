@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="auth-section">
+    <h1 class="page-title">Регистрация</h1>
+    <div class="auth-container">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Логин</label>
+                <input type="text" name="username" class="form-input" required>
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-input" required>
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <input type="password" name="password1" class="form-input" required>
+                {{ form.password1.errors }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Подтвердите пароль</label>
+                <input type="password" name="password2" class="form-input" required>
+                {{ form.password2.errors }}
+            </div>
+
+            <button type="submit" class="btn auth-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

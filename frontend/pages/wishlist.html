@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Избранное</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">NEXORA</a>
+        <nav class="nav">
+            <a href="catalog.html" class="nav-link">Каталог</a>
+            <a href="about.html" class="nav-link">О нас</a>
+            <a href="news.html" class="nav-link">Новости</a>
+        </nav>
+        <a href="cart.html" class="header-cart">
+            <span class="cart-text">Корзина</span>
+            <span class="cart-count">(0)</span>
+        </a>
+    </header>
+
+    <main class="main">
+        <section class="account-section">
+            <h1 class="page-title">Избранное</h1>
+
+            <div class="account-layout">
+                <!-- Левое меню -->
+                <aside class="account-sidebar">
+                    <a href="account.html" class="account-menu-link">Мой профиль</a>
+                    <a href="orders.html" class="account-menu-link">Мои заказы</a>
+                    <a href="#" class="account-menu-link">Мои адреса</a>
+                    <a href="wishlist.html" class="account-menu-link active">Избранное</a>
+                    <a href="#" class="account-menu-link">Изменить пароль</a>
+                    <a href="auth.html" class="account-menu-link logout">Выйти</a>
+                </aside>
+
+                <!-- Правая часть (сетка товаров) -->
+                <div class="account-content">
+                    <div class="products-grid" style="padding: 0;">
+                        <!-- Товар 1 -->
+                        <article class="product-card">
+                            <div class="product-image">
+                                <img src="https://placehold.co/600x600/1a1a1a/ccff00?text=Sneaker+1" alt="Кроссовки Urban Runner">
+                            </div>
+                            <h3 class="product-name">Кроссовки Urban Runner</h3>
+                            <p class="product-price">7 990 ₽</p>
+                            <button class="btn remove-wishlist-btn">Удалить</button>
+                        </article>
+
+                        <!-- Товар 2 -->
+                        <article class="product-card">
+                            <div class="product-image">
+                                <img src="https://placehold.co/600x600/1a1a1a/ccff00?text=Hoodie+1" alt="Худи Tech Oversize">
+                            </div>
+                            <h3 class="product-name">Худи Tech Oversize</h3>
+                            <p class="product-price">5 490 ₽</p>
+                            <button class="btn remove-wishlist-btn">Удалить</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="copyright">© 2026 NEXORA. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="delivery.html" class="footer-link">Доставка и оплата</a>
+                <a href="contacts.html" class="footer-link">Контакты</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
